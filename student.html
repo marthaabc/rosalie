@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="rw">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student List</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f0f8ff;
+            margin: 0;
+            padding: 20px;
+        }
+
+        h1 {
+            text-align: center;
+            color: #333;
+        }
+
+        table {
+            width: 80%;
+            margin: 20px auto;
+            border-collapse: collapse;
+            background-color: #fff;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+        }
+
+        th, td {
+            padding: 10px 15px;
+            border: 1px solid #ccc;
+            text-align: left;
+        }
+
+        th {
+            background-color: #007bff;
+            color: white;
+        }
+
+        tr:nth-child(even) {
+            background-color: #f2f2f2;
+        }
+
+        .add-student {
+            width: 80%;
+            margin: 20px auto;
+            text-align: center;
+        }
+
+        .add-student input {
+            padding: 8px;
+            margin: 5px;
+            border-radius: 5px;
+            border: 1px solid #ccc;
+        }
+
+        .add-student button {
+            padding: 8px 15px;
+            border: none;
+            border-radius: 5px;
+            background-color: #28a745;
+            color: white;
+            cursor: pointer;
+        }
+
+        .add-student button:hover {
+            background-color: #218838;
+        }
+    </style>
+</head>
+<body>
+
+<h1>Student List</h1>
+
+<div class="add-student">
+    <input type="text" id="studentName" placeholder="Student Name">
+    <input type="number" id="studentAge" placeholder="Age">
+    <input type="text" id="studentGrade" placeholder="Grade">
+    <button onclick="addStudent()">Add Student</button>
+</div>
+
+<table id="studentTable">
+    <thead>
+        <tr>
+            <th>Name</th>
+            <th>Age</th>
+            <th>Grade</th>
+        </tr>
+    </thead>
+    <tbody>
+        <!-- Students will appear here -->
+    </tbody>
+</table>
+
+<script>
+    const students = [
+        {name: "Jean", age: 15, grade: "10th"},
+        {name: "Alice", age: 14, grade: "9th"},
+        {name: "Bob", age: 16, grade: "11th"}
+    ];
+
+    const tableBody = document.querySelector("#studentTable tbody");
+
+    function displayStudents() {
+        tableBody.innerHTML = "";
+        students.forEach(student => {
+            const row = document.createElement("tr");
+            row.innerHTML = `
+                <td>${student.name}</td>
+                <td>${student.age}</td>
+                <td>${student.grade}</td>
+            `;
+            tableBody.appendChild(row);
+        });
+    }
+
+    function addStudent() {
+        const name = document.getElementById("studentName").value.trim();
+        const age = document.getElementById("studentAge").value.trim();
+        const grade = document.getElementById("studentGrade").value.trim();
+
+        if(name && age && grade){
+            students.push({name, age, grade});
+            displayStudents();
+            document.getElementById("studentName").value = "";
+            document.getElementById("studentAge").value = "";
+            document.getElementById("studentGrade").value = "";
+        } else {
+            alert("Please fill all fields!");
+        }
+    }
+
+    // Initial display
+    displayStudents();
+</script>
+
+</body>
+</html>

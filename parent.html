@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="rw">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Parent & Children List</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f0f8ff;
+            margin: 0;
+            padding: 20px;
+        }
+
+        h1 {
+            text-align: center;
+            color: #333;
+        }
+
+        table {
+            width: 80%;
+            margin: 20px auto;
+            border-collapse: collapse;
+            background-color: #fff;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+        }
+
+        th, td {
+            padding: 10px 15px;
+            border: 1px solid #ccc;
+            text-align: left;
+        }
+
+        th {
+            background-color: #007bff;
+            color: white;
+        }
+
+        tr:nth-child(even) {
+            background-color: #f2f2f2;
+        }
+
+        .add-child {
+            width: 80%;
+            margin: 20px auto;
+            text-align: center;
+        }
+
+        .add-child input {
+            padding: 8px;
+            margin: 5px;
+            border-radius: 5px;
+            border: 1px solid #ccc;
+        }
+
+        .add-child button {
+            padding: 8px 15px;
+            border: none;
+            border-radius: 5px;
+            background-color: #28a745;
+            color: white;
+            cursor: pointer;
+        }
+
+        .add-child button:hover {
+            background-color: #218838;
+        }
+    </style>
+</head>
+<body>
+
+<h1>Parent & Children List</h1>
+
+<div class="add-child">
+    <input type="text" id="childName" placeholder="Child Name">
+    <input type="number" id="childAge" placeholder="Child Age">
+    <input type="text" id="childClass" placeholder="Class">
+    <button onclick="addChild()">Add Child</button>
+</div>
+
+<table id="childTable">
+    <thead>
+        <tr>
+            <th>Name</th>
+            <th>Age</th>
+            <th>Class</th>
+        </tr>
+    </thead>
+    <tbody>
+        <!-- Children will appear here -->
+    </tbody>
+</table>
+
+<script>
+    const children = [
+        {name: "Alice", age: 8, class: "Grade 3"},
+        {name: "Bob", age: 10, class: "Grade 5"},
+        {name: "Charlie", age: 7, class: "Grade 2"}
+    ];
+
+    const tableBody = document.querySelector("#childTable tbody");
+
+    function displayChildren() {
+        tableBody.innerHTML = "";
+        children.forEach(child => {
+            const row = document.createElement("tr");
+            row.innerHTML = `
+                <td>${child.name}</td>
+                <td>${child.age}</td>
+                <td>${child.class}</td>
+            `;
+            tableBody.appendChild(row);
+        });
+    }
+
+    function addChild() {
+        const name = document.getElementById("childName").value.trim();
+        const age = document.getElementById("childAge").value.trim();
+        const cls = document.getElementById("childClass").value.trim();
+
+        if(name && age && cls){
+            children.push({name, age, class: cls});
+            displayChildren();
+            document.getElementById("childName").value = "";
+            document.getElementById("childAge").value = "";
+            document.getElementById("childClass").value = "";
+        } else {
+            alert("Please fill all fields!");
+        }
+    }
+
+    // Initial display
+    displayChildren();
+</script>
+
+</body>
+</html>
